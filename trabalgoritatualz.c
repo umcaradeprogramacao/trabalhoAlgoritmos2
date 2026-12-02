@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define MAX_CLIENTES 100 // DEFINO UMA CONSTANTE DE 100 PARA O MAXIMO DE CLIENTES
 
@@ -17,7 +18,12 @@ typedef struct { // ESTRUTURA QUE GUARDA TODAS AS VARIAVEIS DO CADASTRO DOS CLIE
 Cliente clientes[MAX_CLIENTES]; // VETOR QUE ARMAZENA 100 ESTRUTURAS DO TIPO CLIENTE
 int totalClientes = 0; // INICIALIZA A VARIAVEL QUE GUARDARA QUANTOS CLIENTES ESTAO CADASTRADOS
 
-// Leitura de textos 
+/*
+    FUNCAO: LER TEXTO
+    DESCRICAO: LER O TEXTO QUE O CLIENTE DIGITAR
+    PARAMETROS: CHAR MENSAGEM. CHAR DESTINO, INT TAMANHO
+    RETORNA: 1 SE A LEITURA FOR BEM SUCEDIDA
+*/ 
 void lerTexto(char mensagem[], char destino[], int tamanho) { //FUNCAO RECEBE UM TEXTO DIGITADO PELO USER E ARMAZENA NUMA VARIAVEL
     int i = 0; // PARAMETROS: MENSAGEM TEXTO QUE SERA APRESENTADO NA TELA, DESTINO ARRAY ONDE O TEXTO SERA ARMAZENADO, TAMANHO QUANT MAX DE CARACT PERMIT
 
@@ -32,7 +38,12 @@ void lerTexto(char mensagem[], char destino[], int tamanho) { //FUNCAO RECEBE UM
     }
 }
 
-// Compara dois textos
+/*
+    FUNCAO:  compararTexto
+    DESCRICAO: COMPARA 2 TEXTOS CARACTERER POR CARACTER PARA VER SE SAO DIFERENTES OU IGUAIS.
+    PARAMETROS: CHAR TEXTO1[], CHAR TEXTO1[]
+    RETORNA: 0 SE OS TEXTOS FOREM IGUAIS, VALOR NEGATIVO OU POSITIVO SE FOREM DIFERENTES.
+*/
 int compararTexto(char texto1[], char texto2[]) { // VERIFICA SE UM EMAIL JA ESTA CADASTRADO E ORGANIZA OS CLIENTES ALFABETICAMENTE
     int i = 0;
 
@@ -46,7 +57,13 @@ int compararTexto(char texto1[], char texto2[]) { // VERIFICA SE UM EMAIL JA EST
     return texto1[i] - texto2[i];
 }
 
-// Copia um texto
+/*
+    FUNCAO: copiarTexto
+    DESCRICAO: Copia os caracteres de um texto de origem para um vetor de destino,
+ *            respeitando o limite informado.
+    PARAMETROS: CHAR DESTINO[]: TEXTO QUE RECEBERA A COPIA,CHAR ORIGEM[]: TEXTO COPIADO, INT TAMANHO: CAPACIDADE MAX DI VETOR DESTINO
+    RETORNA: NÃO RETORNA VALOR
+*/
 void copiarTexto(char destino[], char origem[], int tamanho) {
     int i = 0;
 
@@ -58,7 +75,12 @@ void copiarTexto(char destino[], char origem[], int tamanho) {
     destino[i] = '\0';
 }
 
-// Procura um texto dentro de outro
+/*
+    FUNCAO: procurarTexto
+    DESCRICAO: VERIFICA SE UM TEXTO ESTA CONTIDO DENTRO DE OUTRO, PERMITINDO REALIZAR PESQUISAS COM NOME PARCIAL.
+    PARAMETROS: CHAR TEXTO[]: TEXTO NO QUAL SERA FEITA A PROCURA, CHAR BUSCA[]: TRECHO QUE SERA PROCURADO
+    RETORNA: 1 SE O TRECHO FOR ENCONTRADO; 0 CASO CONTRARIO.
+*/
 int procurarTexto(char texto[], char busca[]) { //Procurar um texto dentro de outro, usado na pesquisa por nome parcial
     int i, j;
 
@@ -77,7 +99,14 @@ int procurarTexto(char texto[], char busca[]) { //Procurar um texto dentro de ou
     return 0;
 }
 
-// Leitura de numeros
+/*
+    FUNCAO: lerInteiro
+    DESCRICAO: LE UMA ENTRADA DO USUARIO, VALIDA SE ELA 
+    REPRESENTA UM NUMERO INTEIRO DENTRO DO LIMITE DE INT E RETORNA O VALOR CONVERTIDO
+    PARAMETROS: CHAR MENSAGEM[]: TEXTO APRESENTADO ANTES DA LEITURA
+    RETORNA: O NUMERO INTEIRO DIGITADO E VALIDADO
+
+*/
 int lerInteiro(char mensagem[]) {
     char entrada[50]; //armazena oque o user digitou
     char *fim; //ponteiro utilizado pelo strtol para indicar onde terminou a conversao
@@ -108,7 +137,13 @@ int lerInteiro(char mensagem[]) {
     }
 }
 
-// Verifica email duplicado
+/*
+    FUNCAO: emailExiste
+    DESCRICAO: PERCORRE OS CLIENTES CADASTRADOS PARA VERIFICAR SE UM EMAIL
+    JA ESTA SENDO UTILIZADO
+    PARAMETROS: CHAR EMAIL[]: ENDERECO DE EMAIL QUE SERA PROCURADO
+    RETORNA: 1 SE O EMAIL JA ESTIVER CADASTRADO. 0 CASO CONTRARIO
+*/
 int emailExiste(char email[]) {
     for (int i = 0; i < totalClientes; i++) {
         if (compararTexto(clientes[i].email, email) == 0) //compara o email armazenado com o email informado
@@ -118,7 +153,12 @@ int emailExiste(char email[]) {
     return 0;
 }
 
-// Exibe dados do cliente
+/*
+    FUNCAO: exibirCliente
+    DESCRICAO: EXIBE NA TELA TODOS OS DADOS DE UM CLIENTE
+    PARAMETROS: c: estrutura de clientes que contem os dados do cliente
+    RETORNA: NÃO RETORNAR VALOR
+*/
 void exibirCliente(Cliente c) {
     printf("\nNome: %s\n", c.nome);
     printf("Telefone: %s\n", c.telefone);
@@ -128,35 +168,91 @@ void exibirCliente(Cliente c) {
     printf("Endereco: %s\n", c.endereco);
     printf("CEP: %s\n", c.cep);
 }
-int validarTelefone (char telefone[]){
+/*
+    FUNCAO: validarTelefone
+    DESCRICAO: VERIFICA SE O TELEFONE NAO ESTA VAZIO E SE CONTEM APENAS NUMEROS
+    PARAMETROS: CHAR TELEFONE[]:TEXTO QUE CONTEM O TELEFONE A SER VALIDADO
+    RETORNA: 1 SE O TELEFONE FOR VALIDO; 0 CASO CONTRARIO
+*/
+int validarTelefone(char telefone[]) {
     int i;
 
-    for(i=0;telefone[i] != '\0'; i++){ // se encontrar uma letra,espaco ou simoblo ele retorna 0
-        if(telefone[i] < '0' || telefone[i] > '9'){ //limita o numero do tel em ate 9
+    if (telefone[0] == '\0')
+        return 0;
+
+    for (i = 0; telefone[i] != '\0'; i++) {
+
+        if (telefone[i] < '0' || telefone[i] > '9') {
             return 0;
         }
     }
 
     return 1;
-
-
 }
-
+/*  
+    FUNCAO: validarNome
+    DESCRICAO: VERIFICA SE O NOME CONTEM SOMENTE LETRAS E ESPACOS
+    PARAMETROS: CHAR NOME[]: TEXTO QUE SERA VALIDADO
+    RETORNA: 1 SE O NOME FOR VALIDO; 0 CASO CONTRARIO
+*/
 int validarNome(char nome[]){
     int i;
+    int letra = 0;
+
     for (i = 0;nome[i] != '\0'; i++){
 
-        if(!((nome[i] >= 'A' && nome[i] <= 'Z' ) || 
-            (nome[i] >= 'a' && nome[i] <= 'z') ||
-            nome[i] == ' ')) {
+        if ((nome[i] >= 'A' && nome[i] <= 'Z' ) || 
+            (nome[i] >= 'a' && nome[i] <= 'z')) {
 
+                letra = 1;
+        }
+        else if (nome[i] != ' ') {
             return 0;
         }
     }
 
+    return letra;
+}
+/*
+    FUNCAO: validarData
+    DESCRICAO: VERIFICA SE O DIA,O MES E O ANO INFORMADOS SAO VALIDOS
+    PARAMETROS: INT DIA: DIA, INT MES: MES,INT ANO: ANO
+    RETORNA: 1 SE A DATA FOR VALIDA, 0 CASO CONTRARIO
+*/
+int validarData(int dia, int mes, int ano) {
+    int diasMes; //armazena a quantidade de dias do mes
+    time_t agora = time(NULL); // time_t armazena uma representacao de data e horario e time(NULL) obtem o horario atual do pc
+    struct tm *dataAtual = localtime(&agora); // tranforma o horario armazenado em agora em uma struct e separa as info dentro dela
+    int anoAtual = dataAtual->tm_year + 1900; // aqui descobrimos o ano atual 
+
+    if (ano < 1900 || ano > anoAtual || mes < 1 || mes > 12 || dia < 1) {
+        return 0;
+    }
+
+    if (mes == 2) {
+        if ((ano % 400 == 0) || (ano % 4 == 0 && ano % 100 != 0)) //calculo de ano bissexto
+            diasMes = 29;
+        else
+            diasMes = 28;
+    }
+    else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+        diasMes = 30;
+    }
+    else {
+        diasMes = 31;
+    }
+
+    if (dia > diasMes)
+        return 0;
+
     return 1;
 }
-// Cadastro
+/*
+    FUNCAO: inserirCliente
+    DESCRICAO: SOLICITA E VALIDA OS DADOS DE UM NOVO CLIENTE E ARMAZENA NA ESTRUTURA CLIENTE
+    PARAMETROS: NAO TEM
+    RETORNA: NAO RETORNA VALOR
+*/
 void inserirCliente() { //cadastrar novos clientes
 Cliente novo;
 printf("\n--- CADASTRO DE CLIENTE ---\n");
@@ -181,26 +277,64 @@ do {
 } while (validarTelefone(novo.telefone) == 0 || novo.telefone[0] == '\0');
 
 
-lerTexto("Empresa: ", novo.empresa, sizeof(novo.empresa));
-lerTexto("Email: ", novo.email, sizeof(novo.email));
+do {
+    lerTexto("Empresa: ", novo.empresa, sizeof(novo.empresa));
 
-if (emailExiste(novo.email)) {
-    printf("Email ja cadastrado!\n");
-    return;
-}
+    if (novo.empresa[0] == '\0')
+        printf("Empresa nao pode ficar vazia!\n");
 
-novo.dia = lerInteiro("Dia do aniversario: ");
-novo.mes = lerInteiro("Mes do aniversario: ");
-novo.ano = lerInteiro("Ano do aniversario: ");
+} while (novo.empresa[0] == '\0');
 
-lerTexto("Endereco: ", novo.endereco, sizeof(novo.endereco));
-lerTexto("CEP: ", novo.cep, sizeof(novo.cep));
+do {    
+    lerTexto("Email: ", novo.email, sizeof(novo.email));
+
+    if (novo.email[0] == '\0') {
+        printf("Email nao pode ficar vazio! ");
+    }
+
+    else if (emailExiste(novo.email)) {
+        printf("Email ja cadastrado!\n");
+    }
+
+} while (novo.email[0] == '\0' || emailExiste(novo.email));
+
+do {
+    novo.dia = lerInteiro("Dia do aniversario: ");
+    novo.mes = lerInteiro("Mes do aniversario: ");
+    novo.ano = lerInteiro("Ano do aniversario: ");
+
+    if (!validarData(novo.dia, novo.mes, novo.ano)) {
+        printf("Data invalida! Digite novamente a data\n");
+    }
+
+} while (!validarData(novo.dia, novo.mes, novo.ano));
+
+do {
+    lerTexto("Endereco: ", novo.endereco, sizeof(novo.endereco));
+
+    if (novo.endereco[0] == '\0')
+        printf("Endereco nao pode ficar vazio!\n");
+
+} while (novo.endereco[0] == '\0');
+
+do {
+    lerTexto("CEP: ", novo.cep, sizeof(novo.cep));
+
+    if (novo.cep[0] == '\0')
+        printf("CEP nao pode ficar vazio!\n");
+
+} while (novo.cep[0] == '\0');
 
 clientes[totalClientes++] = novo;
 
 printf("Cliente cadastrado com sucesso!\n");
 }
-// Ordenacao alfabetica
+/*
+    FUNCAO: ordenarClientes
+    DESCRICAO: ORGANIZA OS CLIENTES CADASTRADOS EM ORDEM ALFABETICA PELO NOME.
+    PARAMETROS: NAO RECEBE PARAMETROS
+    RETORNA; NAO RETORNA VALOR
+*/
 void ordenarClientes() {
     Cliente temp;
 
@@ -215,7 +349,12 @@ void ordenarClientes() {
     }
 }
 
-// Listagem
+/*
+    FUNCAO: listarClientes
+    DESCRICAO: EXIBE TODOS OS CLIENTES CADASTRADOS EM ORDEM ALFABETICA
+    PARAMETROS: NAO RECEBE PARAMETROS
+    RETORNA: NAO RETORNA VALOR
+*/
 void listarClientes() {
     if (totalClientes == 0) {
         printf("Nenhum cliente cadastrado!\n");
@@ -232,7 +371,12 @@ void listarClientes() {
     }
 }
 
-// Localiza cliente pela posicao
+/*
+    FUNCAO: selecionarCliente
+    DESCRICAO: LISTA OS CLIENTES E SOLICITA AO USUARIO A POSICAO DO CLIENTE QUE QUER SELECIONAR
+    PARAMETROS:NAO RECEBE 
+    RETORNA: O INDICE DO CLIENTE SELECIONADO NO VETOR, -1 SE NAO HOUVER CLIENTES
+*/
 int selecionarCliente() { //seleciona um cliente para alteracao ou exclusao
     if (totalClientes == 0) {
         printf("Nenhum cliente cadastrado!\n");
@@ -251,7 +395,12 @@ int selecionarCliente() { //seleciona um cliente para alteracao ou exclusao
     return opcao - 1; // usamos o -1 por conta que na hora de escolher o cliente, por ser um vetor o indice comeca em 0 mas ao escolher digitamos 1 por isso o menos 1.
 }
 
-// Alteracao
+/*
+    FUNCAO: alterarCliente
+    DESCRICAO: PERMITE SELECIONAR UM CLIENTE E MODIFICAR UM DE SEUS DADOS
+    PARAMETROS: NAO RECEBE
+    RETORNA: NAO RETORNA VALOR
+*/
 void alterarCliente() { //modifica os dados de um cliente ja cadastrado
     int i = selecionarCliente(); //A FUNCAO MOSTRA OS CLIENTES CADASTRADOS E GUARDA NA VARIAVEL I 
 
@@ -296,8 +445,16 @@ void alterarCliente() { //modifica os dados de um cliente ja cadastrado
             break;
 
         case 3:
-            lerTexto("Nova empresa: ", clientes[i].empresa, sizeof(clientes[i].empresa));
-            break;
+    do {
+        lerTexto("Nova empresa: ", clientes[i].empresa,
+                 sizeof(clientes[i].empresa));
+
+        if (clientes[i].empresa[0] == '\0')
+            printf("Empresa nao pode ficar vazia!\n");
+
+    } while (clientes[i].empresa[0] == '\0');
+
+    break;
 
         case 4: {
             char email[100];
@@ -319,24 +476,70 @@ void alterarCliente() { //modifica os dados de um cliente ja cadastrado
             break;
         }
 
-        case 5:
-            clientes[i].dia = lerInteiro("Novo dia: ");
-            break;
+    case 5: {
+    int dia;
 
-        case 6:
-            clientes[i].mes = lerInteiro("Novo mes: ");
-            break;
+    do {
+        dia = lerInteiro("Novo dia: ");
 
-        case 7:
-            clientes[i].ano = lerInteiro("Novo ano: ");
-            break;
+        if (!validarData(dia, clientes[i].mes, clientes[i].ano))
+            printf("Data invalida!\n");
+
+    } while (!validarData(dia, clientes[i].mes, clientes[i].ano));
+
+    clientes[i].dia = dia;
+    break;
+}
+
+case 6: {
+    int mes;
+
+    do {
+        mes = lerInteiro("Novo mes: ");
+
+        if (!validarData(clientes[i].dia, mes, clientes[i].ano))
+            printf("Data invalida!\n");
+
+    } while (!validarData(clientes[i].dia, mes, clientes[i].ano));
+
+    clientes[i].mes = mes;
+    break;
+}
+
+case 7: {
+    int ano;
+
+    do {
+        ano = lerInteiro("Novo ano: ");
+
+        if (!validarData(clientes[i].dia, clientes[i].mes, ano))
+            printf("Data invalida!\n");
+
+    } while (!validarData(clientes[i].dia, clientes[i].mes, ano));
+
+    clientes[i].ano = ano;
+    break;
+}
 
         case 8:
+            do {
             lerTexto("Novo endereco: ", clientes[i].endereco, sizeof(clientes[i].endereco));
+
+            if (clientes[i].endereco[0] == '\0')
+                printf("Endereco nao pode ficar vazio");
+
+            } while (clientes[i].endereco[0] == '\0');
             break;
 
         case 9:
+            do {
             lerTexto("Novo CEP: ", clientes[i].cep, sizeof(clientes[i].cep));
+
+                if (clientes[i].cep[0] == '\0')
+                    printf("CEP nao pode ficar vazio");
+            
+            } while (clientes[i].cep[0] == '\0');
+            
             break;
 
         default:
@@ -347,7 +550,12 @@ void alterarCliente() { //modifica os dados de um cliente ja cadastrado
     printf("Dados alterados com sucesso!\n");
 }
 
-// Exclusao
+/*
+    FUNCAO: excluirCliente
+    DESCRICAO: SELECIONA UM CLIENTE E EXCLUI SEUS DADOS DO VETOR
+    PARAMETROS: NAO RECEBE
+    RETORNA: NAO RETORNA VALOR  
+*/
 void excluirCliente() { // exclui o cliente
     int i = selecionarCliente();
 
@@ -362,10 +570,12 @@ void excluirCliente() { // exclui o cliente
     printf("Cliente excluido com sucesso!\n");
 }
 
-// Pesquisa
-// Tipo 1: nome
-// Tipo 2: empresa
-// Tipo 3: nome parcial
+/*
+    FUNCAO: pesquisar
+    DESCRICAO: PESQUISA CLIENTES POR NOME COMPLETO, EMPRESA OU NOME PARCIAL;
+    PARAMETROS: INT TIPO: TEM 3 TIPOS NOME,EMPRESA E NOME PARCIAL
+    RETORNA: NAO RETORNA VALOR
+*/
 void pesquisar(int tipo) {
     char busca[100];
     int encontrou = 0;
@@ -394,9 +604,12 @@ void pesquisar(int tipo) {
         printf("Nenhum cliente encontrado!\n");
 }
 
-// Pesquisa de aniversarios
-// Tipo 1: data completa
-// Tipo 2: mes
+/*
+    FUNCAO: pesquisarAniversario
+    DESCRICAO: PESQUISA CLIENTES POR UMA DATA COMPLETA DE ANIVERSARIO OU MES DE ANIVERSARIO
+    PARAMETROS: INT TIPO: TIPO 1 PARA DATA COMPLETA E 2 PARA MES
+    RETORNA:NAO RETORNA VALOR
+*/
 void pesquisarAniversario(int tipo) {
     int dia = 0, mes, ano = 0;
     int encontrou = 0;
@@ -429,7 +642,11 @@ void pesquisarAniversario(int tipo) {
 }
 
 // Menu principal
-int main() {
+int main() { /* Funcao: main
+                Descricao: APRESENTA O MENU PRINCIPAL E EXECUTA AS INSTRUCOES DE ACORDO COM A OPCAO DO USUARIO
+                Parametros: NAO RECEBE 
+                Retorna 0 AO ENCERRAR O PROGRAMA
+                */
     int escolha;
 
     do {
